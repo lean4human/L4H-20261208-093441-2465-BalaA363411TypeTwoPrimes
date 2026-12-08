@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $n\\in\\{0,1,2,\\ldots\\}$, set\n$$\na(n)=\\operatorname{Re}\\!\\left(\\prod_{k=0}^n(1+k\\sqrt{-3})\\right).\n$$",
+      "id": "coordinate",
+      "lean_fragment": "(∏ k ∈ Finset.range (n + 1), (⟨1, (k : ℤ)⟩ : Zsqrtd (-3))).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here type 2 means that there is a real number $c_p>0$ such that\n$$\n\\lim_{n\\to\\infty}\\frac{v_p(a(n))}{n}=c_p.\n$$",
+      "id": "type-two",
+      "lean_fragment": "∃ c : ℝ, 0 < c ∧\n    Filter.Tendsto (fun n : ℕ => (padicValInt p (balaA363411Real n) : ℝ) / (n : ℝ))\n      Filter.atTop (nhds c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Bala conjectures that a prime $p$ is of type 2 for $a(n)$ if and only if\n$$\np=2 \\quad\\text{or}\\quad p\\equiv 1\\pmod{6}.\n$$",
+      "id": "classification",
+      "lean_fragment": "∀ p : ℕ, Nat.Prime p → (balaA363411TypeTwo p ↔ p = 2 ∨ p % 6 = 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-003268a1c88ca820ea458ffa45e4f99d14f13c43",
+  "reading": {
+    "en": {
+      "contribution": "Register the full two-way Type 2 classification as an open conjecture with a precise limit definition. The checked partial result excludes all primes other than 2 and the primes congruent to 1 modulo 6. Positive-limit existence for the listed primes remains to be established.",
+      "credit": "Peter Bala, OEIS A363411 revision 2 (1 June 2023), retained in revision 18 (27 March 2025), Type 2 comments. Victor H. Moll, An arithmetic conjecture on a sequence of arctangent sums, Note 5.4 and Conjecture 5.5, provides the analogous setting. TrureTuring revision 319003fd4fb142c40fd66dcc33ac1295944461b1 establishes related coordinate congruences, scalar shifts, the exact five-adic formula, the Type 1 prefix through 101 and companion-coordinate results.",
+      "motivation": "Bala extends Moll's prime-valuation classification for Gaussian products to the real coordinate of quadratic integer products with square root of -3. The classification identifies primes whose valuations accumulate at a positive linear rate.",
+      "statement": "Bala conjectures that a prime $p$ is of type 2 for $a(n)$ if and only if\n$$\np=2 \\quad\\text{or}\\quad p\\equiv 1\\pmod{6}.\n$$\nHere type 2 means that there is a real number $c_p>0$ such that\n$$\n\\lim_{n\\to\\infty}\\frac{v_p(a(n))}{n}=c_p.\n$$\nThis is the precise reading of “asymptotically linear behavior” used here, following the positive-slope asymptotics in the entry and in Moll’s Conjecture 5.5. The classification asks for the existence of a positive slope for each prime in those classes and excludes every other prime. The entry separately conjectures the values $1/2$ at $p=2$ and $1/(p-1)$ at the split primes.",
+      "title": "Bala’s classification of type 2 primes for OEIS A363411"
+    },
+    "zh": {
+      "contribution": "按正极限定义登记完整的第二类素数双向分类猜想。独立复验的部分证明排除了 2 和模 6 余 1 的素数以外的所有素数。所列素数的正极限存在性仍待证明。",
+      "credit": "Peter Bala 于 2023 年 6 月 1 日在 OEIS A363411 第 2 版提出分类，第 18 版保留原题。Victor H. Moll 的《An arithmetic conjecture on a sequence of arctangent sums》注 5.4 和猜想 5.5 给出类比背景。TrureTuring 固定提交 319003fd4fb142c40fd66dcc33ac1295944461b1 给出相关实坐标同余、标量平移、精确 5 进公式、截至 101 的第一类素数前缀及伴随坐标结果。",
+      "motivation": "Bala 将 Moll 关于高斯整数乘积的素数赋值分类推广到含平方根 −3 的二次整数乘积实坐标，猜测哪些素数的赋值具有正线性增长率。",
+      "statement": "Bala 猜想，对任意素数 $p$，它是 $a(n)$ 的第二类素数，当且仅当\n$$\np=2 \\quad\\text{或}\\quad p\\equiv 1\\pmod{6}.\n$$\n这里称 $p$ 为第二类素数，是指存在实数 $c_p>0$，满足\n$$\n\\lim_{n\\to\\infty}\\frac{v_p(a(n))}{n}=c_p.\n$$\n本文根据该条目及 Moll 猜想 5.5 中的正斜率渐近式，将原文的「渐近线性行为」精确为上述极限。分类猜想要求所列每个素数都有正斜率，其他素数均无这种正斜率。条目另行猜测 $p=2$ 的斜率为 $1/2$，分裂素数的斜率为 $1/(p-1)$。",
+      "title": "Bala 关于 OEIS A363411 第二类素数的分类猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-093441-2465-BalaA363411TypeTwoPrimes",
+  "review_scope": {
+    "boundary_cases": "The factor at k=0 is 1 and k=n is included. Lean's division by zero at the single index n=0 does not affect the atTop limit. Prime 2 is explicitly included, prime 3 explicitly excluded by the iff. Every coordinate is 1 modulo 3, hence nonzero.",
+    "correspondence": {
+      "conclusion": "Membership in the Type 2 class is equivalent to p = 2 or p congruent to 1 modulo 6, with both directions and no bound on p.",
+      "correspondence": "Finset.range (n + 1), Zsqrtd (-3), and .re express the stated product. padicValInt p computes the valuation of the nonzero integer coordinate. Filter.Tendsto atTop (nhds c) expresses convergence along natural indices. The conjunction 0 < c with existential real c captures the positive finite slope. The final iff preserves the two-way classification.",
+      "definitions": "The source NAME, OFFSET 0 and Mathematica generator identify the integer real coordinate of the product with k from 0 through n. Type 2 is made precise by a finite strictly positive limiting slope, following Moll Note 5.4, Figure 6 and Conjecture 5.5 and Bala's own two asymptotic clauses.",
+      "hypotheses": "The outer quantifier ranges over every natural prime p. The valuation argument is always nonzero because multiplication by 1+k√(-3) preserves the real coordinate modulo 3, with initial coordinate 1.",
+      "reviewer": "site-review-YQC2vjCWnrOoLt7heUexQvDCcSyZv7PY-rBKy90Db2I",
+      "scope": "This is the complete Type 2 classification under the stated precise reading. The separately numbered Moll analogues specify the particular slopes 1/2 and 1/(p-1). Type 1, Type 3 and the companion imaginary-coordinate A363412 conjectures have distinct statements.",
+      "source_statement": "OEIS A363411 revision 18, %C Type 2 and the next classification conjecture, with revision 2 on 1 June 2023 confirming Peter Bala's original authorship. The source says the class consists of p = 2 and primes congruent to 1 modulo 6."
+    },
+    "dependencies": "Only Mathlib imports appear in the frozen target. It elaborates independently using Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The real-coordinate equality to the pinned upstream and the exclusion implication were independently compiled. No complete proof of the biconditional is established.",
+    "domains": "Natural indices n >= 0, natural primes p, integer coordinates, real slopes and real-valued ratios.",
+    "nonvacuity": "Prime 2 and prime 7 meet the right-hand classification, while 3 and 5 do not. The left-hand limit is a genuine unbounded-index asymptotic with a strictly positive slope.",
+    "preparer": "site-publication-003268a1c88ca820ea458ffa45e4f99d14f13c43",
+    "reviewer": "site-review-YQC2vjCWnrOoLt7heUexQvDCcSyZv7PY-rBKy90Db2I",
+    "source_sha256": "6462c810cb2d11c63977494f048a0cb66cc91448bf244b7077e9e21fb4c56f9b",
+    "target_digest": "8f847a52aea1812887fd4b2ce7c3e1a405f6eb7fd4dd145d721aa4e832b10417"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "Peter Bala, OEIS A363411, revision 18 (27 March 2025), COMMENT (%C), the “Type 2” definition and the following classification conjecture.",
+    "path": "README.md",
+    "prior_credit": "Peter Bala introduced this classification in the 1 June 2023 OEIS revision. Victor H. Moll introduced the analogous three-way division and Conjecture 5.5 for the signed real coordinate of the Gaussian product. The pinned TrureTuring dossier settles the separate exact 5-adic formula, the type 1 prime prefix through 101, and two 3-adic assertions about A363412. Its real-coordinate congruence and scalar-block shift apply to the exclusion of the other primes in this classification.",
+    "revision": "003268a1c88ca820ea458ffa45e4f99d14f13c43",
+    "sha256": "6462c810cb2d11c63977494f048a0cb66cc91448bf244b7077e9e21fb4c56f9b"
+  },
+  "source_digest": "6462c810cb2d11c63977494f048a0cb66cc91448bf244b7077e9e21fb4c56f9b",
+  "sources": {
+    "README.md": {
+      "sha256": "6462c810cb2d11c63977494f048a0cb66cc91448bf244b7077e9e21fb4c56f9b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.NumberTheory.Padics.PadicVal.Basic\nimport Mathlib.NumberTheory.Zsqrtd.Basic\nimport Mathlib.Topology.Instances.Real.Lemmas\n\n/-- The integer real coordinate of the product in OEIS A363411. -/\ndef balaA363411Real (n : ℕ) : ℤ :=\n  (∏ k ∈ Finset.range (n + 1), (⟨1, (k : ℤ)⟩ : Zsqrtd (-3))).re\n\n/-- Asymptotically linear growth with a finite, strictly positive slope. -/\ndef balaA363411TypeTwo (p : ℕ) : Prop :=\n  ∃ c : ℝ, 0 < c ∧\n    Filter.Tendsto (fun n : ℕ => (padicValInt p (balaA363411Real n) : ℝ) / (n : ℝ))\n      Filter.atTop (nhds c)\n\n/-- Peter Bala's classification of the type 2 primes for A363411. -/\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, Nat.Prime p → (balaA363411TypeTwo p ↔ p = 2 ∨ p % 6 = 1)\n",
+    "state": "preparing",
+    "target_digest": "8f847a52aea1812887fd4b2ce7c3e1a405f6eb7fd4dd145d721aa4e832b10417"
+  },
+  "target_id": "proposition"
+}
