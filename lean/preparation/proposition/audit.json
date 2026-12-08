@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=0,1,2,3,4 give 1,1,-5,-32,112 independently checked in Lean. Every real coordinate is 1 modulo 3.",
+      "clause": "coordinate",
+      "conclusion": "The definition of balaA363411Real reproduces a(n).",
+      "definitions": "Zsqrtd (-3) has integer real and imaginary coordinates. Its product real coordinate agrees with the source and the fixed upstream definition by rfl.",
+      "dependencies": "Mathlib Zsqrtd.Basic. Pinned BalaA363411.real_one establishes the nonzero valuation domain.",
+      "hypotheses": "The factor is 1+k√(-3) for every included k. No additional condition is imposed.",
+      "nonvacuity": "The finite product is defined for every n, and no integer term is zero.",
+      "quantifiers": "All natural indices n, with finite factor index 0 <= k <= n.",
+      "scope_and_credit": "Peter Bala A363411 NAME, OFFSET and generating code, revision 18. A363412 denotes the distinct imaginary coordinate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 does not affect eventual convergence. Zero slopes are excluded, consistent with the nondividing primes and Moll's linear asymptotes.",
+      "clause": "type-two",
+      "conclusion": "balaA363411TypeTwo expresses the stated asymptotically linear behavior using a strictly positive slope.",
+      "definitions": "padicValInt is the natural-valued valuation of the integer coordinate. Division takes place in ℝ. A positive finite limit of v_p(a(n))/n means v_p(a(n)) ~ c n.",
+      "dependencies": "Mathlib PadicVal.Basic and Real.Lemmas. Moll's Conjecture 5.5 and Bala clauses (i),(ii) justify the chosen reading of the prose.",
+      "hypotheses": "Prime p is supplied by the outer target. The integer valuation argument is nonzero.",
+      "nonvacuity": "The constant c is constrained to be strictly positive and the limit ranges over the full unbounded index sequence.",
+      "quantifiers": "For a fixed prime p there exists a real c>0, with convergence along all natural n tending to infinity.",
+      "scope_and_credit": "Type 2 definition in Peter Bala A363411 %C. Exact slope values are the adjacent distinct conjectures.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "2 satisfies the right side, 3 and primes congruent to 5 modulo 6 are excluded. The two directions are both retained.",
+      "clause": "classification",
+      "conclusion": "The complete type 2 prime class equals precisely the named union.",
+      "definitions": "The right side is p = 2 or p % 6 = 1, the latter being the stated residue class of rational primes.",
+      "dependencies": "The frozen proposition elaborates with the pinned Mathlib environment. The upstream coordinate and scalar shift support the checked exclusion direction. The two specified-slope conjectures would imply the reverse direction.",
+      "hypotheses": "Nat.Prime p occurs explicitly, with no assumption on the index beyond naturalness.",
+      "nonvacuity": "Both listed and excluded classes contain primes. The independently compiled exclusion theorem has no extra hypotheses apart from primality and the Type 2 property.",
+      "quantifiers": "Every natural prime p, with no upper bound, in both directions of the iff.",
+      "scope_and_credit": "Peter Bala first stated this classification in revision 2 on 1 June 2023. The all-prime result remains unresolved in the available evidence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a2d8ae3ba8b184be7b45962ee0430ffffa202abd2cb5ce66fd28b6f1dcded1ae",
+  "repository": "lean4human/L4H-20261208-093441-2465-BalaA363411TypeTwoPrimes",
+  "reviewer_operation": "site-review-YQC2vjCWnrOoLt7heUexQvDCcSyZv7PY-rBKy90Db2I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and target include the full classification sentence and its preceding Type 2 definition. The coordinate and nonzero valuation domain follow the NAME, OFFSET, generating code and the recurrence modulo 3. Original revision 2 and revision 18 agree on both classes. Moll Note 5.4 and Conjecture 5.5 and Bala's adjoining specified-slope clauses support the explicit positive-slope interpretation. All three substantive clauses were compared against the exact frozen Lean target and the publication's bilingual text. The separately stated asymptotic values, Type 1 and Type 3 statements and imaginary-coordinate conjectures are distinct questions. No gap in the frozen mathematical statement remains.",
+  "source_digest": "6462c810cb2d11c63977494f048a0cb66cc91448bf244b7077e9e21fb4c56f9b",
+  "target_id": "proposition"
+}
