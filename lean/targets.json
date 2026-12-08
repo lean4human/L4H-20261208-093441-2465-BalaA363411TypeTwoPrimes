@@ -24,6 +24,30 @@
           "value": "该猜想刻画了哪些素数在实坐标中的指数以正的线性速率增长。"
         }
       },
+      "review": {
+        "boundary_cases": "The factor at k=0 is 1 and k=n is included. Lean's division by zero at the single index n=0 does not affect the atTop limit. Prime 2 is explicitly included, prime 3 explicitly excluded by the iff. Every coordinate is 1 modulo 3, hence nonzero.",
+        "correspondence": {
+          "conclusion": "Membership in the Type 2 class is equivalent to p = 2 or p congruent to 1 modulo 6, with both directions and no bound on p.",
+          "correspondence": "Finset.range (n + 1), Zsqrtd (-3), and .re express the stated product. padicValInt p computes the valuation of the nonzero integer coordinate. Filter.Tendsto atTop (nhds c) expresses convergence along natural indices. The conjunction 0 < c with existential real c captures the positive finite slope. The final iff preserves the two-way classification.",
+          "definitions": "The source NAME, OFFSET 0 and Mathematica generator identify the integer real coordinate of the product with k from 0 through n. Type 2 is made precise by a finite strictly positive limiting slope, following Moll Note 5.4, Figure 6 and Conjecture 5.5 and Bala's own two asymptotic clauses.",
+          "hypotheses": "The outer quantifier ranges over every natural prime p. The valuation argument is always nonzero because multiplication by 1+k√(-3) preserves the real coordinate modulo 3, with initial coordinate 1.",
+          "reviewer": "site-review-YQC2vjCWnrOoLt7heUexQvDCcSyZv7PY-rBKy90Db2I",
+          "scope": "This is the complete Type 2 classification under the stated precise reading. The separately numbered Moll analogues specify the particular slopes 1/2 and 1/(p-1). Type 1, Type 3 and the companion imaginary-coordinate A363412 conjectures have distinct statements.",
+          "source_statement": "OEIS A363411 revision 18, %C Type 2 and the next classification conjecture, with revision 2 on 1 June 2023 confirming Peter Bala's original authorship. The source says the class consists of p = 2 and primes congruent to 1 modulo 6."
+        },
+        "dependencies": "Only Mathlib imports appear in the frozen target. It elaborates independently using Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The real-coordinate equality to the pinned upstream and the exclusion implication were independently compiled. No complete proof of the biconditional is established.",
+        "domains": "Natural indices n >= 0, natural primes p, integer coordinates, real slopes and real-valued ratios.",
+        "evidence": {
+          "audit_sha256": "4de11c451287a1f79bd127b2305d0cab9529457205a3008910b2f65363394d25",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a2d8ae3ba8b184be7b45962ee0430ffffa202abd2cb5ce66fd28b6f1dcded1ae"
+        },
+        "nonvacuity": "Prime 2 and prime 7 meet the right-hand classification, while 3 and 5 do not. The left-hand limit is a genuine unbounded-index asymptotic with a strictly positive slope.",
+        "preparer": "site-publication-003268a1c88ca820ea458ffa45e4f99d14f13c43",
+        "reviewer": "site-review-YQC2vjCWnrOoLt7heUexQvDCcSyZv7PY-rBKy90Db2I",
+        "source_sha256": "6462c810cb2d11c63977494f048a0cb66cc91448bf244b7077e9e21fb4c56f9b",
+        "target_digest": "8f847a52aea1812887fd4b2ce7c3e1a405f6eb7fd4dd145d721aa4e832b10417"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "003268a1c88ca820ea458ffa45e4f99d14f13c43",
         "sha256": "6462c810cb2d11c63977494f048a0cb66cc91448bf244b7077e9e21fb4c56f9b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8f847a52aea1812887fd4b2ce7c3e1a405f6eb7fd4dd145d721aa4e832b10417"
     }
   }
